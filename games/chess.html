@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catur — Arcade Game Hub</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      .chess-page {
+        max-width: 1020px;
+        margin: 1.5rem auto 3rem;
+        padding: 0 1rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .chess-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 560px) minmax(260px, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      .chess-board-card,
+      .chess-side-card {
+        background: var(--pearl-light);
+        border: 2px solid var(--charcoal-deep);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 8px 0 var(--taupe), var(--shadow-card);
+        padding: 1.25rem;
+      }
+
+      /* Mode & Difficulty Bar */
+      .chess-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .mode-switcher {
+        display: inline-flex;
+        background: var(--pearl);
+        border: 2px solid var(--charcoal-deep);
+        border-radius: var(--radius-pill);
+        padding: 3px;
+        gap: 4px;
+      }
+
+      .mode-btn {
+        min-height: 40px;
+        padding: 0.4rem 0.95rem;
+        border: none;
+        border-radius: var(--radius-pill);
+        background: transparent;
+        color: var(--charcoal);
+        font-weight: 800;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: all var(--t-fast);
+      }
+
+      .mode-btn.active {
+        background: var(--lavender);
+        color: var(--charcoal-deep);
+        box-shadow: 0 2px 0 var(--charcoal-deep);
+      }
+
+      .difficulty-select {
+        min-height: 42px;
+        padding: 0.45rem 0.85rem;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--charcoal-deep);
+        background: var(--pearl-white);
+        color: var(--charcoal-deep);
+        font-weight: 700;
+        font-size: 0.88rem;
+        cursor: pointer;
+      }
+
+      /* Turn Status Banner */
+      .turn-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-sm);
+        background: var(--sand-soft);
+        border: 2px solid var(--taupe);
+        margin-bottom: 1rem;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--charcoal-deep);
+      }
+
+      .turn-banner.in-check {
+        background: #F6D8D8;
+        border-color: var(--red);
+        color: #8A2424;
+      }
+
+      .turn-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      .turn-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid var(--charcoal-deep);
+        background: #FFFFFF;
+        flex-shrink: 0;
+      }
+
+      .turn-dot.black {
+        background: var(--charcoal-deep);
+      }
+
+      /* Chess Board */
+      .board-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border: 3px solid var(--charcoal-deep);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        box-shadow: 0 6px 0 var(--taupe);
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .chess-board {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-rows: repeat(8, 1fr);
+        width: 100%;
+        height: 100%;
+      }
+
+      .square {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: background-color 0.12s ease;
+      }
+
+      .square.light {
+        background-color: #F6F1EC;
+      }
+
+      .square.dark {
+        background-color: #B4A28B;
+      }
+
+      .square.last-move.light {
+        background-color: #EBD3AE;
+      }
+
+      .square.last-move.dark {
+        background-color: #CFAF82;
+      }
+
+      .square.selected {
+        background-color: #AF9AC9 !important;
+      }
+
+      .square.king-check {
+        background-color: #E28888 !important;
+      }
+
+      .square.hint-square {
+        box-shadow: inset 0 0 0 4px var(--lavender-deep);
+        background-color: #DED2EC !important;
+      }
+
+      .square-coord-rank,
+      .square-coord-file {
+        position: absolute;
+        font-size: 0.68rem;
+        font-weight: 800;
+        pointer-events: none;
+        opacity: 0.72;
+      }
+
+      .square.light .square-coord-rank,
+      .square.light .square-coord-file {
+        color: #7F6F5B;
+      }
+
+      .square.dark .square-coord-rank,
+      .square.dark .square-coord-file {
+        color: #F6F1EC;
+      }
+
+      .square-coord-rank {
+        top: 2px;
+        left: 4px;
+      }
+
+      .square-coord-file {
+        bottom: 2px;
+        right: 4px;
+      }
+
+      /* Legal move hints */
+      .square.legal-move::after {
+        content: '';
+        width: 28%;
+        height: 28%;
+        border-radius: 50%;
+        background: rgba(43, 39, 42, 0.32);
+        pointer-events: none;
+      }
+
+      .square.legal-capture::after {
+        content: '';
+        position: absolute;
+        inset: 7%;
+        border-radius: 50%;
+        border: 4px solid rgba(124, 99, 158, 0.78);
+        pointer-events: none;
+      }
+
+      .piece-svg {
+        width: 82%;
+        height: 82%;
+        pointer-events: none;
+        filter: drop-shadow(0 2px 2px rgba(43, 39, 42, 0.28));
+        transition: transform 0.12s ease;
+      }
+
+      .square.selected .piece-svg {
+        transform: scale(1.08) translateY(-2px);
+      }
+
+      /* Side Panel */
+      .side-section + .side-section {
+        margin-top: 1.25rem;
+        padding-top: 1.15rem;
+        border-top: 1.5px dashed var(--card-border);
+      }
+
+      .side-title {
+        font-family: var(--font-title);
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--charcoal-deep);
+        margin-bottom: 0.65rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .captured-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3px;
+        min-height: 30px;
+        padding: 0.45rem 0.65rem;
+        background: var(--pearl-white);
+        border: 1.5px solid var(--card-border);
+        border-radius: var(--radius-sm);
+        font-size: 1.15rem;
+        line-height: 1;
+      }
+
+      .captured-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--charcoal);
+        margin-bottom: 0.3rem;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .chess-controls {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+      }
+
+      .chess-controls .btn {
+        width: 100%;
+        padding: 0.55rem 0.85rem;
+        font-size: 0.85rem;
+      }
+
+      .move-history {
+        max-height: 220px;
+        overflow-y: auto;
+        background: var(--pearl-white);
+        border: 1.5px solid var(--card-border);
+        border-radius: var(--radius-sm);
+        padding: 0.6rem;
+        font-size: 0.85rem;
+      }
+
+      .move-row {
+        display: grid;
+        grid-template-columns: 32px 1fr 1fr;
+        gap: 6px;
+        padding: 4px 6px;
+        border-radius: 6px;
+      }
+
+      .move-row:nth-child(odd) {
+        background: var(--pearl);
+      }
+
+      .move-num {
+        color: var(--taupe-dark);
+        font-weight: 700;
+      }
+
+      .move-san {
+        font-weight: 700;
+        color: var(--charcoal-deep);
+      }
+
+      /* Promotion Modal */
+      .promo-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1600;
+        background: rgba(43, 39, 42, 0.72);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .promo-modal.active {
+        display: flex;
+      }
+
+      .promo-box {
+        background: var(--pearl-light);
+        border: 3px solid var(--charcoal-deep);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 8px 0 var(--taupe);
+        padding: 1.5rem;
+        text-align: center;
+        max-width: 360px;
+        width: 100%;
+      }
+
+      .promo-box h3 {
+        font-family: var(--font-title);
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        color: var(--charcoal-deep);
+      }
+
+      .promo-options {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.65rem;
+      }
+
+      .promo-choice {
+        aspect-ratio: 1 / 1;
+        background: var(--pearl-white);
+        border: 2px solid var(--charcoal-deep);
+        border-radius: var(--radius-sm);
+        box-shadow: 0 4px 0 var(--taupe);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.4rem;
+        transition: transform var(--t-fast), background var(--t-fast);
+      }
+
+      .promo-choice:hover {
+        background: var(--lavender-soft);
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 900px) {
+        .chess-layout {
+          grid-template-columns: 1fr;
+        }
+        .chess-board-card {
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .chess-page {
+          padding: 0 0.6rem;
+        }
+        .chess-board-card,
+        .chess-side-card {
+          padding: 0.9rem;
+        }
+        .chess-toolbar {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="game-header">
+      <a href="../index.html" class="back-btn">← Kembali</a>
+      <span class="game-header-title">Catur Arcade</span>
+      <span class="game-header-icon" aria-hidden="true">♟️</span>
+    </header>
+
+    <main class="chess-page">
+      <div class="chess-layout">
+        <!-- Left: Board -->
+        <section class="chess-board-card" aria-label="Papan Catur">
+          <div class="chess-toolbar">
+            <div class="mode-switcher" role="tablist" aria-label="Mode Permainan">
+              <button type="button" class="mode-btn active" id="mode-bot" data-mode="bot">
+                🤖 Lawan Bot
+              </button>
+              <button type="button" class="mode-btn" id="mode-pvp" data-mode="pvp">
+                👥 2 Player
+              </button>
+            </div>
+
+            <select id="bot-difficulty" class="difficulty-select" aria-label="Level Bot">
+              <option value="1">Level: Mudah</option>
+              <option value="2" selected>Level: Sedang</option>
+              <option value="3">Level: Sulit</option>
+              <option value="master">Level: Master</option>
+            </select>
+          </div>
+
+          <div class="turn-banner" id="turn-banner">
+            <span class="turn-indicator">
+              <span class="turn-dot" id="turn-dot"></span>
+              <span id="turn-text">Giliran Putih</span>
+            </span>
+            <span id="status-badge">Siap Main</span>
+          </div>
+
+          <div class="board-frame">
+            <div class="chess-board" id="chess-board" role="grid" aria-label="Papan Catur 8x8"></div>
+          </div>
+        </section>
+
+        <!-- Right: Info & Controls -->
+        <aside class="chess-side-card">
+          <div class="side-section">
+            <div class="side-title">
+              <span>⚙️ Kontrol</span>
+            </div>
+            <div class="chess-controls">
+              <button type="button" class="btn" id="btn-new-game">🔄 Main Baru</button>
+              <button type="button" class="btn btn-secondary" id="btn-undo">↩️ Undo</button>
+              <button type="button" class="btn btn-ghost" id="btn-hint">💡 Saran</button>
+              <button type="button" class="btn btn-ghost" id="btn-flip">⇅ Putar</button>
+            </div>
+          </div>
+
+          <div class="side-section">
+            <div class="side-title">
+              <span>⚔️ Bidak Tertangkap</span>
+            </div>
+            <div class="captured-label">
+              <span>Dimakan Putih</span>
+              <span id="adv-white"></span>
+            </div>
+            <div class="captured-row" id="captured-by-white">—</div>
+
+            <div class="captured-label mt-1">
+              <span>Dimakan Hitam</span>
+              <span id="adv-black"></span>
+            </div>
+            <div class="captured-row" id="captured-by-black">—</div>
+          </div>
+
+          <div class="side-section">
+            <div class="side-title">
+              <span>📜 Riwayat Langkah</span>
+              <span id="move-count" style="font-size: 0.8rem; color: var(--charcoal);">0 langkah</span>
+            </div>
+            <div class="move-history" id="move-history">
+              <p style="text-align: center; color: var(--charcoal); padding: 1rem 0;">
+                Belum ada langkah. Sentuh atau klik bidak putih untuk mulai.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Promotion Picker Modal -->
+    <div class="promo-modal" id="promo-modal" role="dialog" aria-modal="true" aria-label="Pilih Promosi Pion">
+      <div class="promo-box">
+        <h3>👑 Promosi Pion</h3>
+        <div class="promo-options" id="promo-options"></div>
+      </div>
+    </div>
+
+    <div id="toast-container" aria-live="polite"></div>
+
+    <script src="../script.js"></script>
+    <script src="chess.js"></script>
+  </body>
+</html>

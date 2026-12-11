@@ -3,308 +3,315 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Arcade Game Hub — Game Kasual Premium</title>
+    <title>Arcade Game Hub — Pearl Arcade Portal</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta
       name="description"
-      content="Dashboard arcade game kasual premium dan responsif dengan permainan mini. Mainkan Tebak Angka, 2048, Quiz Trivia, dan banyak lagi."
+      content="Arcade Game Hub — Kumpulan 200+ game klasik dan modern siap main langsung di browser."
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- Background Orbs -->
-    <div class="orb orb-1" aria-hidden="true"></div>
-    <div class="orb orb-2" aria-hidden="true"></div>
+    <!-- Top Sticky Navigation -->
+    <nav class="top-nav" aria-label="Navigasi Utama">
+      <div class="top-nav-inner">
+        <a href="#top" class="nav-brand">
+          <span class="nav-brand-badge" aria-hidden="true">🕹️</span>
+          <span>Arcade Game Hub</span>
+        </a>
 
-    <!-- Header -->
-    <header class="header">
-      <div class="header-badge">🎮 210+ Games Available</div>
-      <h1 class="title">Arcade Game Hub</h1>
-      <p class="subtitle">
-        Mainkan game kasual premium langsung di browser — gratis, tanpa install.
-      </p>
+        <div class="nav-links">
+          <a href="#game-utama" class="nav-link">
+            <span>🎮</span>
+            <span class="nav-text-hide">Game Utama</span>
+          </a>
+          <a href="#online-arcade" class="nav-link">
+            <span>🌐</span>
+            <span class="nav-text-hide">Katalog Online</span>
+          </a>
+          <a href="#online-search-input" class="nav-link nav-link-cta" id="nav-search-btn">
+            <span>🔍</span>
+            <span>Cari</span>
+          </a>
+        </div>
+      </div>
+    </nav>
 
-      <div class="stats-bar" id="stats-bar">
-        <div class="stat-item">
-          <span>🕹️</span>
-          <span>Game Utama: <strong>10</strong></span>
+    <!-- Hero Arcade Showcase -->
+    <header class="header" id="top">
+      <div class="arcade-hero-card">
+        <div class="hero-main">
+          <div class="header-badge">🕹️ Koleksi 210+ Game Pilihan</div>
+          <h1 class="title">
+            Arena <span class="title-accent">Arcade Klasik</span> &amp; Modern
+          </h1>
+          <p class="subtitle">
+            Dari teka-teki santai sampai adu refleks cepat — pilih game favoritmu
+            dan langsung main sekarang.
+          </p>
+          <div class="hero-actions">
+            <a href="#game-utama" class="btn">🎮 Mulai Main</a>
+            <a href="#online-arcade" class="btn btn-secondary">🌐 Jelajahi Katalog</a>
+          </div>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span>🌐</span>
-          <span>Game Online: <strong id="stat-online-games">...</strong></span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span>🏆</span>
-          <span>Highscore Tersimpan: <strong id="stat-scores">0</strong></span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span>⚡</span>
-          <span>No Install, No Login</span>
+
+        <div class="hero-stats-grid" id="stats-bar">
+          <div class="hero-stat-box accent-lavender">
+            <span class="hero-stat-icon" aria-hidden="true">🕹️</span>
+            <strong class="hero-stat-val">10</strong>
+            <span class="hero-stat-label">Game Utama</span>
+          </div>
+          <div class="hero-stat-box accent-sand">
+            <span class="hero-stat-icon" aria-hidden="true">🌐</span>
+            <strong class="hero-stat-val" id="stat-online-games">200+</strong>
+            <span class="hero-stat-label">Game Online</span>
+          </div>
+          <div class="hero-stat-box">
+            <span class="hero-stat-icon" aria-hidden="true">🏆</span>
+            <strong class="hero-stat-val" id="stat-scores">0</strong>
+            <span class="hero-stat-label">Highscore Tersimpan</span>
+          </div>
+          <div class="hero-stat-box">
+            <span class="hero-stat-icon" aria-hidden="true">⚡</span>
+            <strong class="hero-stat-val">Instan</strong>
+            <span class="hero-stat-label">Langsung Main</span>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- Game Grid -->
+    <!-- Main Dashboard -->
     <main class="dashboard">
-      <p class="section-label">Pilih Game</p>
-      <section class="games-grid" aria-label="Daftar permainan">
-        <!-- Tebak Angka -->
-        <a
-          href="games/guess-number.html"
-          class="game-card"
-          aria-label="Main Tebak Angka"
-        >
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🔢</div>
-            <div class="card-tags">
-              <span class="tag tag-reflex">Reflex</span>
-            </div>
+      <!-- Section 1: 10 Built-in Games -->
+      <section id="game-utama" aria-label="Daftar game utama">
+        <div class="section-head-row">
+          <div>
+            <p class="section-label">Arcade Originals</p>
+            <h2 class="section-heading">🎮 Pilih Game Utama</h2>
           </div>
-          <div class="card-content">
-            <h2>Tebak Angka</h2>
-            <p>
-              Komputer memilih angka, tebak dengan petunjuk lebih besar / lebih
-              kecil.
-            </p>
-          </div>
-          <div class="card-footer">
-            <div class="card-score">Best: <span id="hs-guess">—</span></div>
-            <div class="card-arrow">→</div>
-          </div>
-        </a>
+        </div>
 
-        <!-- RPS -->
-        <a
-          href="games/rps.html"
-          class="game-card"
-          aria-label="Main Batu Gunting Kertas"
-        >
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">✌️</div>
-            <div class="card-tags">
-              <span class="tag tag-classic">Classic</span>
-              <span class="badge-hot">HOT</span>
-            </div>
-          </div>
-          <div class="card-content">
-            <h2>Batu Gunting</h2>
-            <p>
-              Lawan komputer dalam permainan batu-gunting-kertas klasik dengan
-              pelacakan skor.
-            </p>
-          </div>
-          <div class="card-footer">
-            <div class="card-score">Win: <span id="hs-rps">—</span></div>
-            <div class="card-arrow">→</div>
-          </div>
-        </a>
+        <div class="local-filter-bar" role="tablist" aria-label="Filter genre game utama">
+          <button type="button" class="filter-pill active" data-local-filter="all">Semua (10)</button>
+          <button type="button" class="filter-pill" data-local-filter="reflex">Reflex</button>
+          <button type="button" class="filter-pill" data-local-filter="puzzle">Puzzle</button>
+          <button type="button" class="filter-pill" data-local-filter="strategy">Strategy</button>
+          <button type="button" class="filter-pill" data-local-filter="classic">Classic</button>
+          <button type="button" class="filter-pill" data-local-filter="idle">Idle</button>
+        </div>
 
-        <!-- Tic Tac Toe -->
-        <a
-          href="games/tic-tac-toe.html"
-          class="game-card"
-          aria-label="Main Tic Tac Toe"
-        >
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">❌</div>
-            <div class="card-tags">
-              <span class="tag tag-strategy">Strategy</span>
+        <div class="games-grid" id="local-games-grid">
+          <!-- Catur -->
+          <a href="games/chess.html" class="game-card" data-category="strategy" aria-label="Main Catur">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">♟️</div>
+                <div class="card-tags">
+                  <span class="tag tag-strategy">Strategy</span>
+                  <span class="badge-hot">BARU</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <h2>Catur</h2>
+                <p>Adu strategi catur lengkap: main 2 player lokal di satu perangkat atau tantang Bot AI.</p>
+              </div>
             </div>
-          </div>
-          <div class="card-content">
-            <h2>Tic‑Tac‑Toe</h2>
-            <p>
-              Mainkan bersama teman atau tantang AI Minimax yang sangat sulit
-              dikalahkan.
-            </p>
-          </div>
-          <div class="card-footer">
-            <div class="card-score">2 Player / AI</div>
-            <div class="card-arrow">→</div>
-          </div>
-        </a>
+            <div class="card-footer">
+              <div class="card-score">2 Player / Bot</div>
+              <div class="card-arrow">→</div>
+            </div>
+          </a>
 
-        <!-- Memory Card -->
-        <a
-          href="games/memory-card.html"
-          class="game-card"
-          aria-label="Main Memory Card"
-        >
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🎴</div>
-            <div class="card-tags">
-              <span class="tag tag-puzzle">Puzzle</span>
+          <!-- Tebak Angka -->
+          <a href="games/guess-number.html" class="game-card" data-category="reflex" aria-label="Main Tebak Angka">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">🔢</div>
+                <div class="card-tags">
+                  <span class="tag tag-reflex">Reflex</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <h2>Tebak Angka</h2>
+                <p>Komputer memilih angka rahasia, tebak dengan petunjuk lebih besar atau lebih kecil.</p>
+              </div>
             </div>
-          </div>
-          <div class="card-content">
-            <h2>Memory Card</h2>
-            <p>
-              Uji daya ingat dengan mencocokkan pasangan kartu tersembunyi
-              secepat mungkin.
-            </p>
-          </div>
-          <div class="card-footer">
-            <div class="card-score">Best: <span id="hs-memory">—</span></div>
-            <div class="card-arrow">→</div>
-          </div>
-        </a>
+            <div class="card-footer">
+              <div class="card-score">Best: <span id="hs-guess">—</span></div>
+              <div class="card-arrow">→</div>
+            </div>
+          </a>
 
-        <!-- Whack a Mole -->
-        <a
-          href="games/whack-a-mole.html"
-          class="game-card"
-          aria-label="Main Whack a Mole"
-        >
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🔨</div>
-            <div class="card-tags">
-              <span class="tag tag-reflex">Reflex</span>
-              <span class="badge-hot">HOT</span>
+          <!-- RPS -->
+          <a href="games/rps.html" class="game-card" data-category="classic" aria-label="Main Batu Gunting Kertas">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">✌️</div>
+                <div class="card-tags">
+                  <span class="tag tag-classic">Classic</span>
+                  <span class="badge-hot">HOT</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <h2>Batu Gunting</h2>
+                <p>Lawan komputer dalam duel batu-gunting-kertas klasik dengan pelacakan skor.</p>
+              </div>
             </div>
-          </div>
-          <div class="card-content">
-            <h2>Whack‑a‑Mole</h2>
-            <p>
-              Pukul tikus yang muncul secara acak secepat mungkin dalam 30
-              detik!
-            </p>
-          </div>
-          <div class="card-footer">
-            <div class="card-score">Best: <span id="hs-whack">—</span></div>
-            <div class="card-arrow">→</div>
-          </div>
-        </a>
+            <div class="card-footer">
+              <div class="card-score">Win: <span id="hs-rps">—</span></div>
+              <div class="card-arrow">→</div>
+            </div>
+          </a>
 
-        <!-- Reaction Time -->
-        <a
-          href="games/reaction-time.html"
-          class="game-card"
-          aria-label="Main Reaction Test"
-        >
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">⚡</div>
-            <div class="card-tags">
-              <span class="tag tag-reflex">Reflex</span>
+          <!-- Tic Tac Toe -->
+          <a href="games/tic-tac-toe.html" class="game-card" data-category="strategy" aria-label="Main Tic Tac Toe">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">❌</div>
+                <div class="card-tags">
+                  <span class="tag tag-strategy">Strategy</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <h2>Tic‑Tac‑Toe</h2>
+                <p>Main berdua bersama teman atau tantang AI Minimax yang sulit dikalahkan.</p>
+              </div>
             </div>
-          </div>
-          <div class="card-content">
-            <h2>Reaction Test</h2>
-            <p>
-              Seberapa cepat refleks Anda? Ukur waktu reaksi dalam milidetik.
-            </p>
-          </div>
-          <div class="card-footer">
-            <div class="card-score">Best: <span id="hs-reaction">—</span></div>
-            <div class="card-arrow">→</div>
-          </div>
-        </a>
+            <div class="card-footer">
+              <div class="card-score">2 Player / AI</div>
+              <div class="card-arrow">→</div>
+            </div>
+          </a>
 
-        <!-- Clicker -->
-        <a
-          href="games/clicker.html"
-          class="game-card"
-          aria-label="Main Klik Cepat"
-        >
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🖱️</div>
-            <div class="card-tags">
-              <span class="tag tag-idle">Idle</span>
+          <!-- Memory Card -->
+          <a href="games/memory-card.html" class="game-card" data-category="puzzle" aria-label="Main Memory Card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">🎴</div>
+                <div class="card-tags">
+                  <span class="tag tag-puzzle">Puzzle</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <h2>Memory Card</h2>
+                <p>Uji daya ingatmu dengan mencocokkan pasangan kartu tersembunyi secepat mungkin.</p>
+              </div>
             </div>
-          </div>
-          <div class="card-content">
-            <h2>Klik Cepat</h2>
-            <p>
-              Kumpulkan poin sebanyak mungkin, beli upgrade, dan otomatisasi
-              klikmu.
-            </p>
-          </div>
-          <div class="card-footer">
-            <div class="card-score">Skor: <span id="hs-clicker">—</span></div>
-            <div class="card-arrow">→</div>
-          </div>
-        </a>
+            <div class="card-footer">
+              <div class="card-score">Best: <span id="hs-memory">—</span></div>
+              <div class="card-arrow">→</div>
+            </div>
+          </a>
 
-        <!-- Hangman -->
-        <a
-          href="games/hangman.html"
-          class="game-card"
-          aria-label="Main Hangman"
-        >
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🔤</div>
-            <div class="card-tags">
-              <span class="tag tag-puzzle">Puzzle</span>
+          <!-- Whack a Mole -->
+          <a href="games/whack-a-mole.html" class="game-card" data-category="reflex" aria-label="Main Whack a Mole">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">🔨</div>
+                <div class="card-tags">
+                  <span class="tag tag-reflex">Reflex</span>
+                  <span class="badge-hot">HOT</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <h2>Whack‑a‑Mole</h2>
+                <p>Pukul tikus yang muncul secara acak secepat mungkin dalam waktu 30 detik!</p>
+              </div>
             </div>
-          </div>
-          <div class="card-content">
-            <h2>Hangman</h2>
-            <p>
-              Tebak huruf demi huruf untuk menyelamatkan karakter dari hukuman
-              gantung.
-            </p>
-          </div>
-          <div class="card-footer">
-            <div class="card-score">Word Game</div>
-            <div class="card-arrow">→</div>
-          </div>
-        </a>
+            <div class="card-footer">
+              <div class="card-score">Best: <span id="hs-whack">—</span></div>
+              <div class="card-arrow">→</div>
+            </div>
+          </a>
 
-        <!-- 2048 -->
-        <a href="games/game-2048.html" class="game-card" aria-label="Main 2048">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🧩</div>
-            <div class="card-tags">
-              <span class="tag tag-strategy">Strategy</span>
-              <span class="badge-hot">HOT</span>
+          <!-- Reaction Time -->
+          <a href="games/reaction-time.html" class="game-card" data-category="reflex" aria-label="Main Reaction Test">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">⚡</div>
+                <div class="card-tags">
+                  <span class="tag tag-reflex">Reflex</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <h2>Reaction Test</h2>
+                <p>Seberapa cepat refleks kamu? Ukur kecepatan reaksi dalam hitungan milidetik.</p>
+              </div>
             </div>
-          </div>
-          <div class="card-content">
-            <h2>2048</h2>
-            <p>
-              Gabungkan ubin angka hingga mencapai 2048. Mudah dipelajari, sulit
-              dikuasai.
-            </p>
-          </div>
-          <div class="card-footer">
-            <div class="card-score">Best: <span id="hs-2048">—</span></div>
-            <div class="card-arrow">→</div>
-          </div>
-        </a>
+            <div class="card-footer">
+              <div class="card-score">Best: <span id="hs-reaction">—</span></div>
+              <div class="card-arrow">→</div>
+            </div>
+          </a>
 
-        <!-- Quiz -->
-        <a
-          href="games/quiz.html"
-          class="game-card"
-          aria-label="Main Quiz Trivia"
-        >
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🧠</div>
-            <div class="card-tags">
-              <span class="tag tag-trivia">Trivia</span>
+          <!-- Clicker -->
+          <a href="games/clicker.html" class="game-card" data-category="idle" aria-label="Main Klik Cepat">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">🖱️</div>
+                <div class="card-tags">
+                  <span class="tag tag-idle">Idle</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <h2>Klik Cepat</h2>
+                <p>Kumpulkan poin sebanyak mungkin, beli upgrade, dan otomatisasi klikmu.</p>
+              </div>
             </div>
-          </div>
-          <div class="card-content">
-            <h2>Quiz Trivia</h2>
-            <p>
-              Jawab pertanyaan pilihan ganda dari database pengetahuan umum yang
-              luas.
-            </p>
-          </div>
-          <div class="card-footer">
-            <div class="card-score">Best: <span id="hs-quiz">—</span></div>
-            <div class="card-arrow">→</div>
-          </div>
-        </a>
+            <div class="card-footer">
+              <div class="card-score">Skor: <span id="hs-clicker">—</span></div>
+              <div class="card-arrow">→</div>
+            </div>
+          </a>
+
+          <!-- Hangman -->
+          <a href="games/hangman.html" class="game-card" data-category="puzzle" aria-label="Main Hangman">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">🔤</div>
+                <div class="card-tags">
+                  <span class="tag tag-puzzle">Puzzle</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <h2>Hangman</h2>
+                <p>Tebak huruf demi huruf untuk menyelamatkan karakter sebelum kesempatan habis.</p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-score">Word Game</div>
+              <div class="card-arrow">→</div>
+            </div>
+          </a>
+
+          <!-- 2048 -->
+          <a href="games/game-2048.html" class="game-card" data-category="strategy" aria-label="Main 2048">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">🧩</div>
+                <div class="card-tags">
+                  <span class="tag tag-strategy">Strategy</span>
+                  <span class="badge-hot">HOT</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <h2>2048</h2>
+                <p>Gabungkan ubin angka dengan geser jari atau tombol panah hingga mencapai 2048.</p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-score">Best: <span id="hs-2048">—</span></div>
+              <div class="card-arrow">→</div>
+            </div>
+          </a>
+        </div>
       </section>
 
-      <!-- Online Arcade Catalog -->
+      <!-- Section 2: Online Arcade Catalog -->
       <section class="online-section" id="online-arcade" aria-label="Katalog Game Browser Online">
         <div class="online-section-head">
           <div>
-            <p class="section-label" style="margin-bottom: 0.25rem;">Koleksi Tambahan</p>
+            <p class="section-label">Koleksi Tambahan</p>
             <h2 class="online-section-title">🌐 Katalog Game Browser Online</h2>
           </div>
           <span class="online-result-info" id="online-result-info">Memuat katalog...</span>
@@ -362,7 +369,7 @@
       </section>
     </main>
 
-    <!-- Neon Iframe Game Player Modal -->
+    <!-- Pearl Arcade Game Player Modal -->
     <div
       id="game-player-modal"
       class="player-modal"
@@ -424,7 +431,7 @@
     <footer class="footer">
       <p>
         © 2026 <strong>Arcade Game Hub</strong> — Made with ❤️ by
-        <a href="#">vicky</a>
+        <a href="#top">vicky</a>
       </p>
     </footer>
 
@@ -434,26 +441,34 @@
     <script src="data/htmlgames-catalog.js"></script>
     <script src="online-games.js"></script>
     <script>
-      // Tampilkan highscore di setiap card
+      // Filter Game Utama berdasarkan kategori
+      document.querySelectorAll('.filter-pill[data-local-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const cat = btn.dataset.localFilter;
+          document.querySelectorAll('#local-games-grid .game-card').forEach((card) => {
+            const match = cat === 'all' || card.dataset.category === cat;
+            card.style.display = match ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // Fokus ke kotak pencarian saat klik tombol Cari di navbar
+      document.getElementById('nav-search-btn')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('online-search-input');
+        document.getElementById('online-arcade')?.scrollIntoView({ behavior: 'smooth' });
+        if (input) setTimeout(() => input.focus(), 350);
+      });
+
+      // Tampilkan highscore di setiap card game utama
       const scoreMap = {
-        "hs-guess": {
-          key: "highscore_guess_number_lowest",
-          suffix: " tries",
-          lower: true,
-        },
-        "hs-reaction": {
-          key: "highscore_reaction_lowest",
-          suffix: " ms",
-          lower: true,
-        },
+        "hs-guess": { key: "highscore_guess_number_lowest", suffix: " tries" },
+        "hs-reaction": { key: "highscore_reaction_lowest", suffix: " ms" },
         "hs-whack": { key: "highscore_whack_a_mole", suffix: " pts" },
         "hs-2048": { key: "highscore_2048_best", suffix: "" },
-        "hs-quiz": { key: "highscore_quiz_score", suffix: " pts" },
-        "hs-memory": {
-          key: "highscore_memory_moves",
-          suffix: " moves",
-          lower: true,
-        },
+        "hs-memory": { key: "highscore_memory_moves", suffix: " moves" },
         "hs-rps": { key: "rps_wins", suffix: " wins" },
         "hs-clicker": { key: "clicker_state", isJSON: true },
       };
@@ -469,17 +484,17 @@
             try {
               const s = JSON.parse(raw);
               el.textContent = Math.floor(s.score || 0).toLocaleString();
-            } catch (e) {
+            } catch {
               el.textContent = "—";
             }
           } else {
             const v = Number(raw);
-            el.textContent =
-              v > 0 && v < 9999 ? v.toLocaleString() + (cfg.suffix || "") : "—";
+            el.textContent = v > 0 && v < 9999 ? v.toLocaleString() + (cfg.suffix || "") : "—";
           }
         }
       }
-      document.getElementById("stat-scores").textContent = savedCount;
+      const statScores = document.getElementById("stat-scores");
+      if (statScores) statScores.textContent = savedCount;
     </script>
   </body>
 </html>
