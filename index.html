@@ -18,7 +18,7 @@
 
     <!-- Header -->
     <header class="header">
-      <div class="header-badge">🎮 10 Games Available</div>
+      <div class="header-badge">🎮 10 Local Games + 200+ Online Arcade</div>
       <h1 class="title">Arcade Game Hub</h1>
       <p class="subtitle">
         Mainkan game kasual premium langsung di browser — gratis, tanpa install.
@@ -27,7 +27,12 @@
       <div class="stats-bar" id="stats-bar">
         <div class="stat-item">
           <span>🕹️</span>
-          <span>Total Game: <strong>10</strong></span>
+          <span>Game Lokal: <strong>10</strong></span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span>🌐</span>
+          <span>Game Online API: <strong id="stat-online-games">...</strong></span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
@@ -294,7 +299,128 @@
           </div>
         </a>
       </section>
+
+      <!-- Online Arcade Catalog (GameMonetize, GameDistribution, HTMLGames) -->
+      <section class="online-section" id="online-arcade" aria-label="Katalog Game Browser Online">
+        <div class="online-section-head">
+          <div>
+            <p class="section-label" style="margin-bottom: 0.25rem;">Multi-API Live Arcade</p>
+            <h2 class="online-section-title">🌐 Katalog Game Browser Online</h2>
+          </div>
+          <span class="online-result-info" id="online-result-info">Memuat katalog...</span>
+        </div>
+
+        <div class="online-controls">
+          <div class="api-tabs" role="tablist" aria-label="Filter Sumber API">
+            <button type="button" class="api-tab-btn active" data-source="all" role="tab">
+              Semua <span class="api-tab-count" id="count-all">...</span>
+            </button>
+            <button type="button" class="api-tab-btn" data-source="GameMonetize" role="tab">
+              GameMonetize <span class="api-tab-count" id="count-gm">...</span>
+            </button>
+            <button type="button" class="api-tab-btn" data-source="GameDistribution" role="tab">
+              GameDistribution <span class="api-tab-count" id="count-gd">...</span>
+            </button>
+            <button type="button" class="api-tab-btn" data-source="HTMLGames" role="tab">
+              HTMLGames <span class="api-tab-count" id="count-hg">...</span>
+            </button>
+          </div>
+
+          <div class="online-filters">
+            <input
+              type="search"
+              id="online-search-input"
+              class="online-search-input"
+              placeholder="🔍 Cari judul atau genre game..."
+              aria-label="Cari game online"
+            />
+            <select
+              id="online-category-filter"
+              class="online-category-select"
+              aria-label="Filter kategori game"
+            >
+              <option value="all">Semua Kategori</option>
+            </select>
+            <button
+              type="button"
+              id="online-refresh-btn"
+              class="online-refresh-btn"
+              title="Muat ulang daftar game terbaru dari API"
+            >
+              🔄 Refresh
+            </button>
+          </div>
+        </div>
+
+        <div class="online-games-grid" id="online-games-grid"></div>
+
+        <div class="online-load-more-wrap" id="online-load-more-wrap" style="display: none;">
+          <button type="button" id="online-load-more-btn" class="btn">
+            Muat Lebih Banyak
+          </button>
+        </div>
+      </section>
     </main>
+
+    <!-- Neon Iframe Game Player Modal -->
+    <div
+      id="game-player-modal"
+      class="player-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="player-game-title"
+    >
+      <div class="player-dialog">
+        <div class="player-header">
+          <div class="player-title-group">
+            <span id="player-game-source" class="online-source-badge source-badge-gm">API</span>
+            <h2 id="player-game-title" class="player-game-title">Memuat Game...</h2>
+            <span id="player-game-category" class="online-cat-chip">Arcade</span>
+          </div>
+          <div class="player-actions">
+            <button type="button" id="player-info-btn" class="player-btn" title="Lihat deskripsi & cara main">
+              ℹ️ Info
+            </button>
+            <button type="button" id="player-fullscreen-btn" class="player-btn" title="Layar Penuh">
+              ⛶ Fullscreen
+            </button>
+            <a
+              id="player-external-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="player-btn"
+              title="Buka game di tab baru"
+            >
+              ↗ Tab Baru
+            </a>
+            <button type="button" id="player-close-btn" class="player-btn player-btn-close" title="Tutup (Esc)">
+              ✕ Tutup
+            </button>
+          </div>
+        </div>
+
+        <div id="player-info-panel" class="player-info-panel">
+          <p><strong>Deskripsi:</strong> <span id="player-game-desc"></span></p>
+          <p><strong>Cara Bermain:</strong> <span id="player-game-instructions"></span></p>
+        </div>
+
+        <div id="player-stage" class="player-stage">
+          <div id="player-iframe-loader" class="player-iframe-loader">
+            <div class="online-spinner"></div>
+            <span>Menyiapkan arena game...</span>
+          </div>
+          <iframe
+            id="game-player-iframe"
+            class="player-iframe"
+            src="about:blank"
+            title="Online Game Player"
+            allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-write"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
 
     <footer class="footer">
       <p>
@@ -306,6 +432,8 @@
     <div id="toast-container" aria-live="polite"></div>
 
     <script src="script.js"></script>
+    <script src="data/htmlgames-catalog.js"></script>
+    <script src="online-games.js"></script>
     <script>
       // Tampilkan highscore di setiap card
       const scoreMap = {
