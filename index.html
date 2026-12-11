@@ -18,7 +18,7 @@
 
     <!-- Header -->
     <header class="header">
-      <div class="header-badge">🎮 10 Local Games + 200+ Online Arcade</div>
+      <div class="header-badge">🎮 210+ Games Available</div>
       <h1 class="title">Arcade Game Hub</h1>
       <p class="subtitle">
         Mainkan game kasual premium langsung di browser — gratis, tanpa install.
@@ -27,12 +27,12 @@
       <div class="stats-bar" id="stats-bar">
         <div class="stat-item">
           <span>🕹️</span>
-          <span>Game Lokal: <strong>10</strong></span>
+          <span>Game Utama: <strong>10</strong></span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <span>🌐</span>
-          <span>Game Online API: <strong id="stat-online-games">...</strong></span>
+          <span>Game Online: <strong id="stat-online-games">...</strong></span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
@@ -300,29 +300,29 @@
         </a>
       </section>
 
-      <!-- Online Arcade Catalog (GameMonetize, GameDistribution, HTMLGames) -->
+      <!-- Online Arcade Catalog -->
       <section class="online-section" id="online-arcade" aria-label="Katalog Game Browser Online">
         <div class="online-section-head">
           <div>
-            <p class="section-label" style="margin-bottom: 0.25rem;">Multi-API Live Arcade</p>
+            <p class="section-label" style="margin-bottom: 0.25rem;">Koleksi Tambahan</p>
             <h2 class="online-section-title">🌐 Katalog Game Browser Online</h2>
           </div>
           <span class="online-result-info" id="online-result-info">Memuat katalog...</span>
         </div>
 
         <div class="online-controls">
-          <div class="api-tabs" role="tablist" aria-label="Filter Sumber API">
+          <div class="api-tabs" role="tablist" aria-label="Filter Koleksi Game">
             <button type="button" class="api-tab-btn active" data-source="all" role="tab">
               Semua <span class="api-tab-count" id="count-all">...</span>
             </button>
             <button type="button" class="api-tab-btn" data-source="GameMonetize" role="tab">
-              GameMonetize <span class="api-tab-count" id="count-gm">...</span>
+              Populer <span class="api-tab-count" id="count-gm">...</span>
             </button>
             <button type="button" class="api-tab-btn" data-source="GameDistribution" role="tab">
-              GameDistribution <span class="api-tab-count" id="count-gd">...</span>
+              Pilihan <span class="api-tab-count" id="count-gd">...</span>
             </button>
             <button type="button" class="api-tab-btn" data-source="HTMLGames" role="tab">
-              HTMLGames <span class="api-tab-count" id="count-hg">...</span>
+              Klasik <span class="api-tab-count" id="count-hg">...</span>
             </button>
           </div>
 
@@ -345,7 +345,7 @@
               type="button"
               id="online-refresh-btn"
               class="online-refresh-btn"
-              title="Muat ulang daftar game terbaru dari API"
+              title="Muat ulang daftar game terbaru"
             >
               🔄 Refresh
             </button>
@@ -373,7 +373,6 @@
       <div class="player-dialog">
         <div class="player-header">
           <div class="player-title-group">
-            <span id="player-game-source" class="online-source-badge source-badge-gm">API</span>
             <h2 id="player-game-title" class="player-game-title">Memuat Game...</h2>
             <span id="player-game-category" class="online-cat-chip">Arcade</span>
           </div>

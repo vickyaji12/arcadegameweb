@@ -162,8 +162,7 @@
       state.bySource.GameMonetize = normalized;
       state.sourceStatus.GameMonetize = 'ready';
       writeCache(cacheKey, normalized);
-    } catch (err) {
-      console.warn('[GameMonetize] Gagal memuat feed:', err);
+    } catch {
       state.sourceStatus.GameMonetize = 'error';
     }
   }
@@ -187,8 +186,7 @@
       state.bySource.GameDistribution = normalized;
       state.sourceStatus.GameDistribution = 'ready';
       writeCache(cacheKey, normalized);
-    } catch (err) {
-      console.warn('[GameDistribution] Gagal memuat feed:', err);
+    } catch {
       state.sourceStatus.GameDistribution = 'error';
     }
   }
@@ -208,8 +206,7 @@
       const json = await res.json();
       state.bySource.HTMLGames = normalizeHTMLGames(json);
       state.sourceStatus.HTMLGames = 'ready';
-    } catch (err) {
-      console.warn('[HTMLGames] Gagal memuat katalog:', err);
+    } catch {
       state.sourceStatus.HTMLGames = 'error';
     }
   }
@@ -245,7 +242,7 @@
         return false;
       }
       if (q) {
-        const hay = `${game.title} ${game.category} ${game.description} ${game.source}`.toLowerCase();
+        const hay = `${game.title} ${game.category} ${game.description}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -321,7 +318,7 @@
         grid.innerHTML = `
           <div class="online-empty-state">
             <div class="online-spinner"></div>
-            <p>Memuat katalog game dari API publik...</p>
+            <p>Memuat daftar permainan...</p>
           </div>
         `;
       } else {
@@ -354,7 +351,6 @@
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <div class="online-thumb-fallback" style="display:none;">🎮</div>
-          <span class="online-source-badge ${getSourceBadgeClass(game.source)}">${escapeHtml(game.source)}</span>
           <div class="online-play-overlay">
             <span class="online-play-pill">▶ Mainkan</span>
           </div>
@@ -414,7 +410,6 @@
     const modal = document.getElementById('game-player-modal');
     const iframe = document.getElementById('game-player-iframe');
     const titleEl = document.getElementById('player-game-title');
-    const sourceEl = document.getElementById('player-game-source');
     const catEl = document.getElementById('player-game-category');
     const descEl = document.getElementById('player-game-desc');
     const instEl = document.getElementById('player-game-instructions');
@@ -427,8 +422,6 @@
     state.currentGame = game;
 
     titleEl.textContent = game.title;
-    sourceEl.textContent = game.source;
-    sourceEl.className = `online-source-badge ${getSourceBadgeClass(game.source)}`;
     catEl.textContent = game.category;
     descEl.textContent = game.description || 'Nikmati game HTML5 langsung di browser.';
     instEl.textContent = game.instructions || 'Gunakan mouse, keyboard, atau layar sentuh untuk bermain.';
